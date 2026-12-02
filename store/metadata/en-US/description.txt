@@ -1,0 +1,12 @@
+Alan Fit is the app for Alan's clients. Your coach gives you a private code. With it you see your plan and train, and your coach follows your progress.
+
+• Your personal plan, day by day, built by your coach.
+• Guided workouts: video, photo and form cues for every exercise.
+• Log weight and reps for each set; the app suggests a weight based on last time.
+• Rest timer with sound and haptics, even when your phone is locked.
+• Weekly goal, streak, muscle map, personal records and history.
+• Body check-ins: weight, measurements and private photos only you and your coach can see.
+• Messages with your coach and an optional AI Coach (only with your consent).
+• In English, Spanish and Portuguese.
+
+No code yet? Request access from your coach right in the app.

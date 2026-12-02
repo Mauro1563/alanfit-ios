@@ -1,0 +1,13 @@
+Alan Fit is a companion app for the clients of personal trainer Alan. Clients sign in with a private code their coach gives them (there is no username/password).
+
+Demo access: on the welcome screen tap "I have a code from my coach" and enter the demo code shown in the Sign-In Information above (language can be switched at the top: ES / PT / EN).
+
+What to try:
+- Today tab: weekly goal and today's workout. Tap the "+" button to start a guided workout. Completing a set starts the rest timer; when it ends the app fires a local notification and haptics (also with the screen locked).
+- Routine tab: the plan assigned by the coach, with exercise videos and form cues.
+- Progress tab: history, muscle map and body check-ins (camera/photo library for progress photos).
+- Profile tab: language, settings, "Change my code" and "Delete my account", which permanently deletes the account and its data on our server.
+
+AI Coach (optional) only sends data after explicit in-app consent. Processing is done by Microsoft Azure OpenAI / Anthropic, and the data is not used for training.
+
+Payments: there are no purchases, subscriptions or payment links in the app. Coaching is a one-to-one personal training service that clients arrange directly with the coach outside the app. The app does not show prices or direct users to any purchase.

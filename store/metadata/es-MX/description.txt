@@ -1,0 +1,12 @@
+Alan Fit es la app de los alumnos de Alan. Tu entrenador te da un código privado y con él ves tu plan, entrenás y él sigue tu progreso.
+
+• Tu plan personal, día por día, armado por tu entrenador.
+• Entrenamiento guiado: video, foto y técnica de cada ejercicio.
+• Anotá peso y repeticiones de cada serie; la app te sugiere el peso según tu última vez.
+• Temporizador de descanso con sonido y vibración, aunque tengas el teléfono bloqueado.
+• Semana, racha, mapa muscular, mejores marcas e historial.
+• Controles corporales: peso, medidas y fotos privadas que solo ven vos y tu entrenador.
+• Mensajes con tu entrenador y Coach IA opcional (solo si lo aceptás).
+• En español, portugués e inglés.
+
+¿Todavía no tenés código? Desde la app podés pedirle acceso a tu entrenador.

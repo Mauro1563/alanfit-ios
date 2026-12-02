@@ -1,0 +1,51 @@
+# Sube la ficha de App Store (textos, capturas y datos para el revisor) con la API de App Store Connect.
+# Lo ejecuta el workflow .github/workflows/store.yml; no compila ni sube la app.
+default_platform(:ios)
+
+platform :ios do
+  lane :ficha do |opts|
+    submit = opts[:submit].to_s == "true"
+    demo = ENV["REVIEW_DEMO_CODE"].to_s.strip
+    if submit
+      UI.user_error!("Falta el secreto REVIEW_DEMO_CODE (código del alumno de prueba)") if demo.empty?
+      %w[REVIEW_FIRST_NAME REVIEW_LAST_NAME REVIEW_PHONE REVIEW_EMAIL].each do |k|
+        UI.user_error!("Falta el secreto #{k} (contacto para el revisor de Apple)") if ENV[k].to_s.strip.empty?
+      end
+    end
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_content: ENV["ASC_KEY_P8"],
+      duration: 1200
+    )
+
+    build = opts[:build].to_s.strip
+    deliver(
+      api_key: api_key,
+      app_identifier: "com.alanfit.app",
+      platform: "ios",
+      app_version: opts[:version].to_s.empty? ? "1.0.0" : opts[:version].to_s,
+      metadata_path: "./metadata",
+      screenshots_path: "./screenshots",
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      force: true, # sin vista previa HTML: corre en un servidor
+      precheck_include_in_app_purchases: false,
+      run_precheck_before_submit: false,
+      # los datos personales y el código de prueba vienen de secretos, no del repositorio (es público)
+      app_review_information: {
+        first_name: ENV["REVIEW_FIRST_NAME"],
+        last_name: ENV["REVIEW_LAST_NAME"],
+        phone_number: ENV["REVIEW_PHONE"],
+        email_address: ENV["REVIEW_EMAIL"],
+        demo_user: demo,
+        demo_password: demo
+      },
+      build_number: build.empty? ? nil : build,
+      submit_for_review: submit,
+      automatic_release: false,
+      submission_information: { add_id_info_uses_idfa: false }
+    )
+  end
+end
