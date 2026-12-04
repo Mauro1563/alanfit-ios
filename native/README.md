@@ -8,6 +8,10 @@ Lo nativo (ayuda con la regla 4.2 de Apple, «no es solo una web»):
 - Vibración real (Haptics) al terminar el descanso (Safari no vibra).
 - Cámara y fotos nativas para los controles corporales; hoja de compartir nativa.
 - Pantalla de inicio, icono, barra de estado y pantalla sin conexión propias.
+- Notificaciones push (APNs) con sonido aunque el iPhone esté bloqueado: mensajes y cambios de plan/nutrición del
+  entrenador, pedidos de control y recordatorio de entreno. `@capacitor/push-notifications` + `ios-push.mjs`
+  (entitlement `aps-environment=production`, `CODE_SIGN_ENTITLEMENTS` y AppDelegate que entrega el token).
+  El servidor (Vercel) envía con la clave APNs del equipo R5YZJGFXKN (`APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_TOPIC=com.alanfit.app`).
 
 ## Compilar sin Mac (GitHub Actions)
 La compilación se hace en el repositorio público **https://github.com/Mauro1563/alanfit-ios** (los Mac de

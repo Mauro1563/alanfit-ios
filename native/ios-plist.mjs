@@ -19,3 +19,5 @@ if (!/<key>ITSAppUsesNonExemptEncryption<\/key>\s*<false\/>/.test(xml)) {
 }
 writeFileSync(path, xml);
 console.log("Info.plist listo");
+// Notificaciones push (entitlement, firma y AppDelegate): el workflow ya corre este archivo después de `cap add ios`.
+await import("./ios-push.mjs");
